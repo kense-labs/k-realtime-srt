@@ -1,6 +1,6 @@
 # k-realtime-srt
 
-K0556 · 可靠视频传输 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0556 · 可靠视频传输 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 SRT 可靠低延迟视频流接收控制：校验流控接收窗、检测丢包缺口生成 NAK、对超 TSBPD 延迟阈值的迟到包执行丢弃。
 
@@ -11,7 +11,7 @@ SRT 可靠低延迟视频流接收控制：校验流控接收窗、检测丢包�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import realtime_srt;`：
 
 ```sh
-k add kense-labs/k-realtime-srt --version "^0.1.0"
+k add kense-labs/k-realtime-srt --version "^0.1.1"
 k lock
 k audit
 ```
