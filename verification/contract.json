@@ -1,0 +1,8 @@
+{
+  "scope": "SRT 可靠低延迟视频流接收控制：校验流控接收窗、检测丢包缺口生成 NAK、对超 TSBPD 延迟阈值的迟到包执行丢弃。",
+  "domain": "接收基序号、到达包序号、窗口边界与 TSBPD 延迟超限组合。",
+  "mutant": [
+    "now_ms - send_ts_ms > st.latency_ms",
+    "now_ms - send_ts_ms >= st.latency_ms"
+  ]
+}
