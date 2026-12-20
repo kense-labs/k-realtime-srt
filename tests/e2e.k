@@ -20,5 +20,12 @@ fn main() {
     // 03: retransmitted 11 arrives within TSBPD
     let r3 = realtime_srt::receive_stream(rx, 11, 1080, 1150);
     assert(r3.ok && r3.rcv_base == 12);
+    // diagnostic coverage
+    assert(realtime_srt::srt_diagnostic(0) == "ok");
+    assert(realtime_srt::srt_diagnostic(1) == "packet_before_rcv_base_dropped");
+    assert(realtime_srt::srt_diagnostic(2) == "packet_exceeds_flow_window");
+    assert(realtime_srt::srt_diagnostic(3) == "tsbpd_too_late_to_play_dropped");
+    assert(realtime_srt::srt_diagnostic(99) == "unknown_srt_error");
+    assert(realtime_srt::srt_diagnostic(-1) == "unknown_srt_error");
     print("E2E OK");
 }
