@@ -1,6 +1,6 @@
 namespace realtime_srt;
 import std;
-import .internal.core;
+import .internal.realtime_srt_core;
 
 struct SrtReceiver {
     rcv_base:         i64 = 0,
@@ -42,7 +42,7 @@ fn receive_stream(st: SrtReceiver&, seq: i64, send_ts_ms: i64, now_ms: i64) -> S
         st.dropped_too_late += 1;
         return SrtRecvResult { ok: false, rc: 3, rcv_base: st.rcv_base, .. };
     }
-    let gap = core::gap_count(st.rcv_base, seq);
+    let gap = realtime_srt_core::gap_count(st.rcv_base, seq);
     if gap > 0 {
         st.nak_count += gap;
     } else {

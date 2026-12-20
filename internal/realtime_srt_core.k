@@ -1,4 +1,4 @@
-namespace core;
+namespace realtime_srt_core;
 import std;
 
 fn gap_count(expected_seq: i64, got_seq: i64) -> i64 {
