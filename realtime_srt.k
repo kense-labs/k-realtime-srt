@@ -17,13 +17,13 @@ struct SrtRecvResult {
     rcv_base:    i64  = 0,
 }
 
-fn new_receiver(start_seq: i64, flow_window: i64, latency_ms: i64) -> SrtReceiver {
+inline fn new_receiver(start_seq: i64, flow_window: i64, latency_ms: i64) -> SrtReceiver {
     var fw = if flow_window < 1 { 1 } else { flow_window };
     var lat = if latency_ms < 1 { 1 } else { latency_ms };
     return SrtReceiver { rcv_base: start_seq, flow_window: fw, latency_ms: lat, .. };
 }
 
-fn srt_diagnostic(rc: i64) -> const u8[:] {
+inline fn srt_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "packet_before_rcv_base_dropped"; }
     if rc == 2 { return "packet_exceeds_flow_window"; }
@@ -31,7 +31,7 @@ fn srt_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_srt_error";
 }
 
-fn receive_stream(st: SrtReceiver&, seq: i64, send_ts_ms: i64, now_ms: i64) -> SrtRecvResult {
+inline fn receive_stream(st: SrtReceiver&, seq: i64, send_ts_ms: i64, now_ms: i64) -> SrtRecvResult {
     if seq < st.rcv_base {
         return SrtRecvResult { ok: false, rc: 1, rcv_base: st.rcv_base, .. };
     }
